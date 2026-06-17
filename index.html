@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iana Biriukova — UX/UI Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0D0D0D;
+      --white: #F5F4F0;
+      --lime: #C8F135;
+      --coral: #FF5C3A;
+      --ink: #1A1A1A;
+      --mid: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: var(--black);
+      border-bottom: 1px solid #222;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--lime);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 15px;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+      padding-top: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(56px, 9vw, 130px);
+      line-height: 0.92;
+      letter-spacing: -3px;
+      color: var(--white);
+      max-width: 900px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--lime);
+      display: block;
+    }
+    .hero-sub {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-sub p {
+      max-width: 400px;
+      color: rgba(245,244,240,0.65);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      background: var(--lime);
+      color: var(--black);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: transform 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); background: #d4f94d; }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      right: -40px;
+      transform: translateY(-50%);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(120px, 20vw, 280px);
+      color: transparent;
+      -webkit-text-stroke: 1px #222;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      z-index: 0;
+    }
+
+    /* SECTIONS */
+    section { padding: 100px 48px; position: relative; }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 60px;
+    }
+
+    /* WORK */
+    #work { background: var(--black); }
+    .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+    .case-card {
+      background: #141414;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: block;
+    }
+    .case-card:hover { background: #1c1c1c; }
+    .case-card:hover .case-arrow { transform: translate(4px, -4px); }
+
+    .case-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      color: var(--coral);
+      margin-bottom: 32px;
+      letter-spacing: 2px;
+    }
+    .case-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .case-desc {
+      font-size: 15px;
+      color: rgba(245,244,240,0.55);
+      line-height: 1.65;
+      max-width: 380px;
+    }
+    .case-tags {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 5px 12px;
+      border: 1px solid #333;
+      color: rgba(245,244,240,0.5);
+      border-radius: 100px;
+    }
+    .case-arrow {
+      position: absolute;
+      top: 48px; right: 48px;
+      font-size: 22px;
+      color: var(--lime);
+      transition: transform 0.2s;
+    }
+
+    .case-card.large {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .case-card.large .case-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: #222;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .case-card.large .case-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .case-card.large .case-img .img-placeholder {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      color: #444;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ABOUT */
+    #about { background: var(--lime); }
+    #about .section-label { color: var(--black); opacity: 0.5; }
+    #about .section-title { color: var(--black); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-text p {
+      color: rgba(0,0,0,0.7);
+      font-size: 17px;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--black); }
+    .skills-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .skill-item {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+      font-size: 15px;
+      color: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .skill-item::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--black);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* CONTACT */
+    #contact { background: #0D0D0D; text-align: center; padding: 120px 48px; }
+    #contact .section-title { font-size: clamp(48px, 7vw, 100px); letter-spacing: -3px; }
+    #contact .section-title span { color: var(--coral); }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 2px solid var(--lime);
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--lime); }
+
+    footer {
+      padding: 24px 48px;
+      border-top: 1px solid #1a1a1a;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #444;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      section { padding: 72px 20px; }
+      .cases { grid-template-columns: 1fr; }
+      .case-card.large { grid-column: span 1; grid-template-columns: 1fr; }
+      .case-card.large .case-img { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .skills-list { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; }
+      .hero-bg-text { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">IB.</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">UX</div>
+  <p class="hero-tag">UX/UI Designer · London, UK</p>
+  <h1>
+    Designing
+    <em>products</em>
+    people get.
+  </h1>
+  <div class="hero-sub">
+    <p>I turn complex systems into interfaces that actually make sense — from enterprise dashboards to consumer apps. Based in Guildford, available for freelance.</p>
+    <a href="#work" class="btn">See my work ↓</a>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="cases">
+
+    <!-- TIGER — featured -->
+    <div class="case-card large">
+      <div>
+        <p class="case-num">01 — Enterprise · B2B</p>
+        <h3 class="case-title">TIGER — Project Quality Dashboard</h3>
+        <p class="case-desc">An internal platform for SberKorus (Sber subsidiary) that unified project tracking across 20+ parallel IT teams. I led end-to-end UX: from stakeholder interviews and usability testing through to shipped product.</p>
+        <div class="case-tags">
+          <span class="tag">User Research</span>
+          <span class="tag">Usability Testing</span>
+          <span class="tag">Dashboard Design</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Enterprise</span>
+        </div>
+      </div>
+      <div class="case-img">
+        <!-- Replace src with your actual screenshot -->
+        <span class="img-placeholder">Screenshot here</span>
+      </div>
+    </div>
+
+    <!-- Rock & Roll Driving -->
+    <a class="case-card" href="https://www.behance.net/gallery/103877189/Rock-Roll-Driving" target="_blank">
+      <span class="case-arrow">↗</span>
+      <p class="case-num">02 — Mobile App</p>
+      <h3 class="case-title">Rock & Roll Driving</h3>
+      <p class="case-desc">A driving companion app concept designed under tight commercial constraints — fast delivery, no research budget, strong visual identity.</p>
+      <div class="case-tags">
+        <span class="tag">Mobile UI</span>
+        <span class="tag">iOS</span>
+        <span class="tag">Rapid Delivery</span>
+      </div>
+    </a>
+
+    <!-- Private App -->
+    <a class="case-card" href="https://www.behance.net/gallery/103944987/Private-app" target="_blank">
+      <span class="case-arrow">↗</span>
+      <p class="case-num">03 — Mobile App</p>
+      <h3 class="case-title">Private App</h3>
+      <p class="case-desc">A privacy-focused mobile application with clean, minimal interface and a considered information architecture.</p>
+      <div class="case-tags">
+        <span class="tag">Mobile UI</span>
+        <span class="tag">UX Architecture</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">The person<br>behind the pixels</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm Iana, a UX/UI designer with <strong>5+ years of experience</strong> across enterprise software, mobile apps, and fintech. I've worked at companies including SberKorus (a Sber subsidiary) and shipped products used daily by hundreds of internal users.</p>
+      <p>My process is research-first: I talk to users, find what's actually broken, and design from there. I've run interviews, conducted usability tests, and iterated on real products — not just course projects.</p>
+      <p>I'm currently based in <strong>Guildford, UK</strong> and open to freelance UX/UI work and part-time remote roles. I work best on products where clarity and usability actually matter.</p>
+      <a href="mailto:your@email.com" class="btn" style="background: var(--black); color: var(--lime); margin-top: 8px;">Get in touch →</a>
+    </div>
+    <div>
+      <div class="skills-list">
+        <div class="skill-item">User Research</div>
+        <div class="skill-item">Figma</div>
+        <div class="skill-item">Usability Testing</div>
+        <div class="skill-item">Adobe XD</div>
+        <div class="skill-item">Information Architecture</div>
+        <div class="skill-item">Sketch</div>
+        <div class="skill-item">Dashboard & Data UI</div>
+        <div class="skill-item">Zeplin</div>
+        <div class="skill-item">Mobile Design (iOS/Android)</div>
+        <div class="skill-item">Axure</div>
+        <div class="skill-item">Design Systems</div>
+        <div class="skill-item">Procreate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's work together</p>
+  <h2 class="section-title">Say<br><span>hello.</span></h2>
+  <p style="color: rgba(245,244,240,0.5); max-width: 400px; margin: 0 auto; font-size: 16px;">Open to freelance projects and part-time remote roles. Always happy to chat about design.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:your@email.com">your@email.com</a>
+    <a class="contact-link" href="https://linkedin.com/in/iana-biriukova-3944691b7/" target="_blank">LinkedIn</a>
+    <a class="contact-link" href="https://www.behance.net/yanab" target="_blank">Behance</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Iana Biriukova</span>
+  <span>UX/UI Designer · Guildford, UK</span>
+</footer>
+
+</body>
+</html>
